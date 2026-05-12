@@ -36,12 +36,15 @@ class PlaywrightFeedScraper:
         # Initialize stealth browser
         self.stealth_browser = StealthBrowser(session_path="data/browser_session")
 
-    async def initialize(self):
+    async def initialize(self, force_fresh_session: bool = False):
         """Launch browser with stealth configuration and load session or login"""
         try:
             logger.info("Initializing Stealth Browser with persistent context...")
 
-            success = await self.stealth_browser.initialize(headless=Config.PLAYWRIGHT_HEADLESS)
+            success = await self.stealth_browser.initialize(
+                headless=Config.PLAYWRIGHT_HEADLESS,
+                force_fresh_session=force_fresh_session
+            )
 
             if not success:
                 logger.error("Failed to initialize stealth browser")

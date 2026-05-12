@@ -45,7 +45,16 @@ async def main():
         # Initialize Playwright scraper
         playwright_scraper = PlaywrightFeedScraper(db)
         logger.info("Initializing Playwright feed scraper...")
-        playwright_initialized = await playwright_scraper.initialize()
+
+        # ✅ GHOST EXPERT: Force fresh session on first run to fix Chrome compatibility
+        # Check if browser_session exists - if not, it's first run
+        session_exists = Path("data/browser_session").exists()
+        force_fresh = not session_exists
+
+        if force_fresh:
+            logger.info("First run detected - will create fresh Chrome session")
+
+        playwright_initialized = await playwright_scraper.initialize(force_fresh_session=force_fresh)
 
         if not playwright_initialized:
             logger.warning("Playwright scraper initialization failed. Please check Twitter credentials in .env file.")

@@ -31,21 +31,28 @@ class StealthBrowser:
         self.context: Optional[BrowserContext] = None
         self.page: Optional[Page] = None
 
-    async def initialize(self, headless: bool = False):
+    async def initialize(self, headless: bool = False, force_fresh_session: bool = False):
         """Launch persistent browser with stealth configuration"""
         try:
             logger.info("Initializing stealth browser...")
 
             self.playwright = await async_playwright().start()
 
+            # ✅ GHOST EXPERT FIX: Wipe corrupted session for Chrome compatibility
+            if force_fresh_session and self.session_path.exists():
+                logger.warning("Wiping old browser session for fresh Chrome start...")
+                import shutil
+                shutil.rmtree(self.session_path, ignore_errors=True)
+                logger.info("Old session deleted")
+
             # Ensure session directory exists
             self.session_path.mkdir(parents=True, exist_ok=True)
 
-            # ✅ GHOST EXPERT FIX: Use Chromium with maximum stealth
-            # Note: channel='chrome' causes crashes on some systems, using chromium with enhanced stealth
+            # ✅ GHOST EXPERT FIX: Use actual Google Chrome with maximum stealth
             self.context = await self.playwright.chromium.launch_persistent_context(
                 user_data_dir=str(self.session_path),
                 headless=headless,
+                channel='chrome',  # Use installed Google Chrome
                 viewport={'width': 1920, 'height': 1080},
                 user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
                 args=[
