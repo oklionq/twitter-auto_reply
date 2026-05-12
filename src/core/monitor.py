@@ -28,6 +28,7 @@ class TwitterMonitor:
         self.rate_limiter = RateLimiter()
         self.session_manager = SessionManager()
         self.error_handler = ErrorHandler()
+        self.interaction_engine = InteractionEngine()  # ✅ FIX: Initialize interaction engine
 
         # Initialize advanced filters with GPT evaluation
         self.advanced_filters = AdvancedTweetFilters(
@@ -203,7 +204,7 @@ class TwitterMonitor:
                             logger.error(f"Failed to like tweet inline: {e}")
 
                         # ✅ NEW: Decide action (70% Reply / 20% RT / 10% Just Like)
-                        action = InteractionEngine.decide_action()
+                        action = self.interaction_engine.decide_action(tweet)
 
                         if action == 'like_only':
                             logger.info(f"✅ Action: LIKE ONLY - moving to next tweet")
@@ -212,7 +213,7 @@ class TwitterMonitor:
 
                         elif action == 'retweet':
                             # Check if RT-worthy
-                            if InteractionEngine.should_retweet(tweet):
+                            if self.interaction_engine.should_retweet(tweet):
                                 logger.info(f"🔄 Action: RETWEET INLINE - posting RT...")
                                 try:
                                     await self.playwright_scraper.retweet_tweet_inline(tweet['id'])
