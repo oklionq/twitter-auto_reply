@@ -1,0 +1,42 @@
+{
+  "ad_markers": [
+    "Promoted",
+    "Ad",
+    "Sponsored",
+    "Реклама",
+    "data-testid=\"placementTracking\""
+  ],
+  "engagement_bait_patterns": [
+    "comment '",
+    "drop a follow",
+    "giving it away",
+    "link in bio",
+    "dm me",
+    "check my profile",
+    "free guide",
+    "click the link",
+    "tag someone",
+    "retweet if",
+    "like if",
+    "follow for more",
+    "giveaway",
+    "enter to win",
+    "scare me in one word",
+    "RT and I'll send"
+  ],
+  "forbidden_ai_phrases": [
+    "Interesting",
+    "Great point",
+    "I'm curious",
+    "It's worth noting",
+    "However",
+    "Moreover",
+    "Furthermore",
+    "In conclusion",
+    "To summarize",
+    "That being said",
+    "On the other hand",
+    "Interestingly enough",
+    "As a matter of fact"
+  ]
+}

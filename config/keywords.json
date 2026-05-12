@@ -1,0 +1,28 @@
+{
+  "default_keywords": [
+    "AI",
+    "OpenAI",
+    "Artificial Intelligence",
+    "Machine Learning",
+    "GPT",
+    "Claude",
+    "LLM",
+    "Neural Network"
+  ],
+  "high_signal_accounts": [
+    "openai",
+    "anthropicai",
+    "xai",
+    "googleai",
+    "deepmind",
+    "meta",
+    "nvidia",
+    "sama",
+    "gdb",
+    "karpathy",
+    "ylecun",
+    "elonmusk"
+  ],
+  "min_views_threshold": 10000,
+  "max_replies_per_day": 20
+}
