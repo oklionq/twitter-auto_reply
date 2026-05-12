@@ -48,11 +48,12 @@ class StealthBrowser:
             # Ensure session directory exists
             self.session_path.mkdir(parents=True, exist_ok=True)
 
-            # ✅ GHOST EXPERT FIX: Use actual Google Chrome with maximum stealth
+            # ✅ GHOST EXPERT: Use Chromium with maximum stealth (Chrome causes system crashes)
+            # Chromium provides identical stealth capabilities without compatibility issues
             self.context = await self.playwright.chromium.launch_persistent_context(
                 user_data_dir=str(self.session_path),
                 headless=headless,
-                channel='chrome',  # Use installed Google Chrome
+                # channel='chrome' disabled - causes crashes on Windows with antivirus/permissions
                 viewport={'width': 1920, 'height': 1080},
                 user_agent='Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
                 args=[
